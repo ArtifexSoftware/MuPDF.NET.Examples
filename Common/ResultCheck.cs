@@ -28,6 +28,9 @@ namespace MuPDF.NET.Examples.Common
         public string ExpectedPath(string fileName) =>
             ExamplePaths.ExpectedFile(_product, _example, fileName);
 
+        string UpdateExpectedCommand =>
+            $"dotnet run --project {Path.Combine(_product, _example)} -- --update-expected";
+
         /// <summary>UTF-8 text compare (normalizes line endings to LF).</summary>
         public void Text(string actual, string expectedFileName)
         {
@@ -44,7 +47,7 @@ namespace MuPDF.NET.Examples.Common
 
             if (!File.Exists(path))
             {
-                _failures.Add($"Missing expected file: {path} (run with --update-expected)");
+                _failures.Add($"Missing expected file: {path} (run {UpdateExpectedCommand})");
                 return;
             }
 
@@ -72,7 +75,7 @@ namespace MuPDF.NET.Examples.Common
 
             if (!File.Exists(path))
             {
-                _failures.Add($"Missing expected file: {path} (run with --update-expected)");
+                _failures.Add($"Missing expected file: {path} (run {UpdateExpectedCommand})");
                 return;
             }
 
@@ -125,7 +128,7 @@ namespace MuPDF.NET.Examples.Common
             Console.WriteLine($"FAIL — {_failures.Count} check(s) failed for {_product}/{_example}:");
             foreach (string f in _failures)
                 Console.WriteLine("  - " + f);
-            Console.WriteLine("Refresh baselines after intentional changes: dotnet run --project ... -- --update-expected");
+            Console.WriteLine($"Refresh baselines after intentional changes: {UpdateExpectedCommand}");
             Environment.ExitCode = 1;
         }
 

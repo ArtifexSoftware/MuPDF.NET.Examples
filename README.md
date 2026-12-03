@@ -1,10 +1,10 @@
 # MuPDF.NET.Examples
 
-Customer-facing sample apps for **[MuPDF.NET](https://mupdf.com/mupdf-dotnet) 4.1.2** and **[MuPDF.NET.Office](https://mupdf.com/mupdf-dotnet/office) 2.1.0**.
+Customer-facing sample apps for **[MuPDF.NET](https://mupdf.com/mupdf-dotnet) 4.2.0** and **[MuPDF.NET.Office](https://mupdf.com/mupdf-dotnet/office) 2.2.0**.
 
 Documentation for these samples: [MuPDF.NET examples](https://mupdfnet.readthedocs.io/en/latest/examples/index.html).
 
-Markdown / JSON / text extract (`Document.ToMarkdown`, `ToJson`, `ToText`, `ToChunks`) and RAG helpers (`Utils.LoadAiAsync`, `Utils.LlamaMarkdownReader`, `Utils.MarkdownToPdf`) are in **MuPDF.NET 4.1.2**. Layout is switched with `MuPDF4LLM.SetLayout` (`using MuPDF.NET;`). Samples `PackageReference` **MuPDF.NET** and **MuPDF.NET.Office** only.
+Markdown / JSON / text extract (`Document.ToMarkdown`, `ToJson`, `ToText`, `ToChunks`) and RAG helpers (`Utils.LoadAiAsync`, `Utils.LlamaMarkdownReader`, `Utils.MarkdownToPdf`) are in **MuPDF.NET 4.2.0**. Layout is switched with `MuPDF4LLM.SetLayout` (`using MuPDF.NET;`). Samples `PackageReference` **MuPDF.NET** and **MuPDF.NET.Office** only.
 
 Each feature is a small console project. Packages are referenced via **NuGet only**.
 
@@ -114,15 +114,17 @@ Each project folder has its own `README.md` (what it shows, inputs, how to run, 
 | OCR a scanned page to Markdown | `36-Ocr` (`ocr-scan.pdf`, layout worker) |
 | Detect a table and write CSV | `37-TablesCsv` (`tables-csv.pdf`) |
 | Load LlamaIndex documents (one per page) | `38-LlamaMarkdownReader` (`llama-pages.pdf`) |
+| Approximate text search | `42-SearchForFuzzy` |
+| AcroForm synopsis / CSV / JSON | `43-FormFields` (`widgets.pdf`) |
 
 | Product | Projects |
 |---------|----------|
-| MuPDF.NET | Open/Save, Pages, Render, Parallel pixmap, Text, Recolor, Story/HTML, Annotations, Widgets, Insert/Replace/Extract images, Outline/Links, Tables, Barcodes, Embedded files, Metadata, TextWriter, Draw shapes, ZUGFeRD, Color management, Rewrite images, GetDrawings, Rotate/Crop, Encrypt, Compress, Watermark, Image→PDF, Image filters, Page ops, File annot, Markdown, JSON layout, Plain text, OCR, Tables→CSV, Llama markdown reader, GetKeyValues, Markdown→PDF, LoadAi (RAG ask/search), Retrieval chunks |
+| MuPDF.NET | Open/Save, Pages, Render, Parallel pixmap, Text, Recolor, Story/HTML, Annotations, Widgets, Insert/Replace/Extract images, Outline/Links, Tables, Barcodes, Embedded files, Metadata, TextWriter, Draw shapes, ZUGFeRD, Color management, Rewrite images, GetDrawings, Rotate/Crop, Encrypt, Compress, Watermark, Image→PDF, Image filters, Page ops, File annot, Markdown, JSON layout, Plain text, OCR, Tables→CSV, Llama markdown reader, GetKeyValues, Markdown→PDF, LoadAi (RAG ask/search), Retrieval chunks, SearchForFuzzy, FormFields |
 | MuPDF.NET.Office | Unlock, Open HWPX/DOCX, Export PDF, Export MD/JSON, Unlock then `Document.ToMarkdown` |
 
 ## Versions
 
-Edit `Versions.props` only. Current pins: MuPDF.NET **4.1.2**, Office **2.1.0**. Restore looks in `LocalNuget/`, then nuget.org.
+Edit `Versions.props` only. Current pins: MuPDF.NET **4.2.0**, Office **2.2.0**. Restore looks in `LocalNuget/`, then nuget.org.
 
 ## License
 

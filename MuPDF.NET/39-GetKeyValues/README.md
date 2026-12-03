@@ -35,3 +35,4 @@ Recreate the fixture: `python Test/create_widgets_pdf.py` from `D:\Artifex\Work`
 ## Related
 
 - [`08-FormWidgets`](../08-FormWidgets/) — same PDF, `Page.Widgets` lists each widget instance (name, type, value)
+- [`43-FormFields`](../43-FormFields/) — same PDF, `Document.GetFormFields` (document-wide names, types, CSV)

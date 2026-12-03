@@ -28,6 +28,7 @@ dotnet run --project MuPDF.NET\04-TextExtractSearch
 
 ## Related
 
+- [`42-SearchForFuzzy`](../42-SearchForFuzzy/) — approximate `Page.SearchForFuzzy` (typos)
 - [`32-ToMarkdown`](../32-ToMarkdown/) — `Document.ToMarkdown` (classic extract)
 - [`34-ToText`](../34-ToText/) — `Document.ToText` (layout worker)
 - [`36-Ocr`](../36-Ocr/) — scanned page, layout OCR

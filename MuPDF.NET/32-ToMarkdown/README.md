@@ -36,6 +36,7 @@ Recreate the fixture: `python Test/create_bulletin_pdf.py` from `D:\Artifex\Work
 ## Related
 
 - [`04-TextExtractSearch`](../04-TextExtractSearch/) — `Page.GetText` / `SearchFor`
+- [`42-SearchForFuzzy`](../42-SearchForFuzzy/) — same PDF, approximate `Page.SearchForFuzzy`
 - [`11-Tables`](../11-Tables/) — `Table.ToMarkdown`
 - [`33-ToJsonLayout`](../33-ToJsonLayout/) — same PDF, layout JSON (`MuPDF4LLM.SetLayout(true)`)
 - [`34-ToText`](../34-ToText/) — same PDF, layout plain text
