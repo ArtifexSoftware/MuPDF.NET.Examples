@@ -4,7 +4,8 @@
     See NuGet.Config for restore sources (repo-local LocalNuget/, then nuget.org).
   -->
   <PropertyGroup Label="Artifex package versions">
-    <ArtifexMuPDFNetVersion>4.1.2</ArtifexMuPDFNetVersion>
-    <ArtifexMuPDFNetOfficeVersion>2.1.0</ArtifexMuPDFNetOfficeVersion>
+    <ArtifexMuPDFVersion>1.28.6</ArtifexMuPDFVersion>
+    <ArtifexMuPDFNetVersion>4.2.0</ArtifexMuPDFNetVersion>
+    <ArtifexMuPDFNetOfficeVersion>2.2.0</ArtifexMuPDFNetOfficeVersion>
   </PropertyGroup>
 </Project>
