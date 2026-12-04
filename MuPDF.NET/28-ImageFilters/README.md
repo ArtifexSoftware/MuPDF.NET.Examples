@@ -1,5 +1,7 @@
 # 28-ImageFilters
 
+Documentation: [28-ImageFilters](https://mupdfnet.readthedocs.io/en/latest/examples/filters/index.html).
+
 Apply an `ImageFilterPipeline` (median) to a pixmap and save a PNG.
 
 ## Sample method

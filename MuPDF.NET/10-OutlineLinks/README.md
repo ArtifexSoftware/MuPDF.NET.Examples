@@ -1,5 +1,7 @@
 # 10-OutlineLinks
 
+Documentation: [10-OutlineLinks](https://mupdfnet.readthedocs.io/en/latest/examples/outline/index.html).
+
 Build a table of contents (bookmarks) and an internal go-to link.
 
 ## Sample method

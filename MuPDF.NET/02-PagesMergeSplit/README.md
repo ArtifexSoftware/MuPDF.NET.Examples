@@ -1,5 +1,7 @@
 # 02-PagesMergeSplit
 
+Documentation: [02-PagesMergeSplit](https://mupdfnet.readthedocs.io/en/latest/examples/pages/index.html).
+
 Merge pages from two PDFs, then extract the first page into a new document.
 
 `PagesMergeSplit()` opens `pages-a.pdf` and `pages-b.pdf`, inserts page 0 of B into A at position 1, saves `merged.pdf`, then copies the first page of that file to `first-page.pdf`.

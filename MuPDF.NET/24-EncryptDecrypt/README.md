@@ -1,5 +1,7 @@
 # 24-EncryptDecrypt
 
+Documentation: [24-EncryptDecrypt](https://mupdfnet.readthedocs.io/en/latest/examples/encrypt/index.html).
+
 Save a PDF with AES-256 encryption, authenticate, then save without encryption.
 
 ## Sample method

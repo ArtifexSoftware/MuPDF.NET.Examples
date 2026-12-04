@@ -1,5 +1,7 @@
 # 27-ImageToPdf
 
+Documentation: [27-ImageToPdf](https://mupdfnet.readthedocs.io/en/latest/examples/imagetopdf/index.html).
+
 Wrap a PNG as a one-page PDF sized to the image (`Document.NewPage` + `Page.InsertImage`).
 
 To **place an image on a page that already has a size**, see [`09-InsertImage`](../09-InsertImage/).

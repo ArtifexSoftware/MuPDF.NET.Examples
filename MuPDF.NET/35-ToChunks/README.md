@@ -1,5 +1,7 @@
 # 35-ToChunks
 
+Documentation: [35-ToChunks](https://mupdfnet.readthedocs.io/en/latest/examples/chunks/index.html).
+
 Split a PDF into retrieval-ready chunks with `Document.ToChunks`. Requires `MuPDF4LLM.SetLayout(true)` and the optional layout worker.
 
 Uses the same `bulletin.pdf` as [`32-ToMarkdown`](../32-ToMarkdown/), [`33-ToJsonLayout`](../33-ToJsonLayout/), and [`34-ToText`](../34-ToText/).

@@ -1,5 +1,7 @@
 # 19-ColorManagement
 
+Documentation: [19-ColorManagement](https://mupdfnet.readthedocs.io/en/latest/examples/colormgmt/index.html).
+
 ICC / print color: OutputIntent, DeviceN/spot separations, overprint, device RGB/Gray/CMYK, and rendering intents.
 
 `color-managed.pdf` is a 2-page fixture with RGB patches, a `SpotRed` separation, overprint, an OutputIntent, a TOC, and an internal link. Display/proof ICC files stay under `Input/MuPDF.NET/color/`.

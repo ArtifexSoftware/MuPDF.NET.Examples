@@ -1,5 +1,7 @@
 # 29-PageOps
 
+Documentation: [29-PageOps](https://mupdfnet.readthedocs.io/en/latest/examples/pageops/index.html).
+
 Delete, move, and select pages (`DeletePage`, `MovePage`, `Select`).
 
 To **merge / extract via InsertPdf only**, see [`02-PagesMergeSplit`](../02-PagesMergeSplit/).

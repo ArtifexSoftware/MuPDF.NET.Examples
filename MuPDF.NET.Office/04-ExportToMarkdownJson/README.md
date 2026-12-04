@@ -1,5 +1,7 @@
 # 04-ExportToMarkdownJson
 
+Documentation: [04-ExportToMarkdownJson](https://mupdfnet.readthedocs.io/en/latest/examples/office/exportmdjson.html).
+
 Export an Office document to Markdown and JSON with `MuPDFOffice.ToMarkdown` and `MuPDFOffice.ToJson`.
 
 `pier-yard.docx` is the same one-page North Pier yard board as 03-ExportToPdf (heading, mark image, status shapes, berth table). The sample never prints the license key. Markdown is compared in full. Full JSON embeds OS font names and glyph metrics, so Expected fingerprints page size + text and the sample listing only prints block type and text.

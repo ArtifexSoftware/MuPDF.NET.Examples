@@ -1,5 +1,7 @@
 # 21-ExtractImages
 
+Documentation: [21-ExtractImages](https://mupdfnet.readthedocs.io/en/latest/examples/extract/index.html).
+
 List images on a page (`Page.GetImages`) and write each stream to disk (`Document.ExtractImage`).
 
 `extract-images.pdf` is a one-page fixture with three rasters (color PNG, color JPEG, gray PNG). `ExtractImage` keeps the original format, so the JPEG stays JPEG instead of being converted to PNG.

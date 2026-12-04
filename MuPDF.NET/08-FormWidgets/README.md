@@ -1,5 +1,7 @@
 # 08-FormWidgets
 
+Documentation: [08-FormWidgets](https://mupdfnet.readthedocs.io/en/latest/examples/widgets/index.html).
+
 List AcroForm widgets on page 1 (field name, type, value).
 
 ## Package

@@ -1,5 +1,7 @@
 # 22-GetDrawings
 
+Documentation: [22-GetDrawings](https://mupdfnet.readthedocs.io/en/latest/examples/drawings/index.html).
+
 Draw vector shapes, extract path dictionaries with `Page.GetDrawings`, then redraw path bounds.
 
 ## Sample method

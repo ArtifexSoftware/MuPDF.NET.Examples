@@ -1,5 +1,7 @@
 # 12-Barcodes
 
+Documentation: [12-Barcodes](https://mupdfnet.readthedocs.io/en/latest/examples/barcodes/index.html).
+
 Write several barcode types (including QR) into a PDF, then read them back.
 
 ## Sample method

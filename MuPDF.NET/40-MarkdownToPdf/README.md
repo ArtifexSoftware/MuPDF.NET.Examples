@@ -1,5 +1,7 @@
 # 40-MarkdownToPdf
 
+Documentation: [40-MarkdownToPdf](https://mupdfnet.readthedocs.io/en/latest/examples/markdowntopdf/index.html).
+
 Render a Markdown file to PDF with `Utils.MarkdownToPdf` (Story).
 
 Uses a dedicated `north-pier.md` (heading, paragraph, list, berth table). `pageRect` is 500×400 with 36 pt margins so the page is compact for the docs image (the API default is A4). When `outputPath` is set, the PDF is written to disk and the return value is null.

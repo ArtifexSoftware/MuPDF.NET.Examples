@@ -1,5 +1,7 @@
 # 06-StoryHtmlBox
 
+Documentation: [06-StoryHtmlBox](https://mupdfnet.readthedocs.io/en/latest/examples/story/index.html).
+
 Lay out HTML into a page rectangle using Story / `InsertHtmlBox`.
 
 ## Package

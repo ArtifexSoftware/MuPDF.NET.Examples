@@ -1,5 +1,7 @@
 # 31-ParallelPixmap
 
+Documentation: [31-ParallelPixmap](https://mupdfnet.readthedocs.io/en/latest/examples/parallel/index.html).
+
 Render the first page of several independent PDFs in parallel (`Parallel.ForEach` + `GetPixmap`).
 
 Each worker **opens its own `Document`**. Do not share one `Document` across threads: MuPDF serializes `LoadPage` / display-list build on the same document. Cap `MaxDegreeOfParallelism` at `Environment.ProcessorCount` and dispose pixmap, page, and document (`using`).

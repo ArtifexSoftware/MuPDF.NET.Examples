@@ -1,5 +1,7 @@
 # 05-Recolor
 
+Documentation: [05-Recolor](https://mupdfnet.readthedocs.io/en/latest/examples/recolor/index.html).
+
 Convert page 1 of `color-shapes.pdf` to CMYK with `Document.Recolor(0, 4)`.
 
 `color-shapes.pdf` is a one-page RGB board (hue bar, swatches, circle, round rect, triangle). The after pixmap is a bit duller because CMYK cannot match every RGB hue.

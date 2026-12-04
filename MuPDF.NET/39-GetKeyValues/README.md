@@ -1,5 +1,7 @@
 # 39-GetKeyValues
 
+Documentation: [39-GetKeyValues](https://mupdfnet.readthedocs.io/en/latest/examples/getkeyvalues/index.html).
+
 Extract AcroForm field names and values via `Utils.GetKeyValues`.
 
 Uses the same one-page `widgets.pdf` as [08-FormWidgets](../08-FormWidgets/) (text, checkbox, radio, combo, list). `GetKeyValues` returns one dictionary entry per field name. The listing is a table with columns `name`, `field_value`, `pages`, and `terminal`. Radio buttons collapse to a single `plan` value. The listing is UTF-8 without a BOM.

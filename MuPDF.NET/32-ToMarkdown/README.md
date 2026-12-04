@@ -1,5 +1,7 @@
 # 32-ToMarkdown
 
+Documentation: [32-ToMarkdown](https://mupdfnet.readthedocs.io/en/latest/examples/markdown/index.html).
+
 Convert a PDF to Markdown (classic extract with layout off). Uses `Document.ToMarkdown`.
 
 To **extract plain text** with `Page.GetText`, see [`04-TextExtractSearch`](../04-TextExtractSearch/).

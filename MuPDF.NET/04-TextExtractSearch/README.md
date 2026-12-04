@@ -1,5 +1,7 @@
 # 04-TextExtractSearch
 
+Documentation: [04-TextExtractSearch](https://mupdfnet.readthedocs.io/en/latest/examples/text/index.html).
+
 Extract plain text from page 1 of `unicode.pdf` and search for `こんにちは`.
 
 ## Package

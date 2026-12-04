@@ -1,5 +1,7 @@
 # 15-TextWriter
 
+Documentation: [15-TextWriter](https://mupdfnet.readthedocs.io/en/latest/examples/textwriter/index.html).
+
 Write text onto a new page with `TextWriter` and a built-in font.
 
 ## Sample method

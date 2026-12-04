@@ -1,5 +1,7 @@
 # 26-Watermark
 
+Documentation: [26-Watermark](https://mupdfnet.readthedocs.io/en/latest/examples/watermark/index.html).
+
 Add a centered image watermark on each page (`Page.InsertImage`).
 
 ## Sample method
