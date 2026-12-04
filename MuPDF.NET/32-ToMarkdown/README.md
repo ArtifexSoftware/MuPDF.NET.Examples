@@ -26,7 +26,7 @@ To **extract plain text** with `Page.GetText`, see [`04-TextExtractSearch`](../0
 dotnet run --project MuPDF.NET\32-ToMarkdown
 ```
 
-Recreate the fixture: `python Test/create_bulletin_pdf.py` from `D:\Artifex\Work`. Same PDF as [`33-ToJsonLayout`](../33-ToJsonLayout/).
+Same PDF as [`33-ToJsonLayout`](../33-ToJsonLayout/).
 
 ## APIs used
 

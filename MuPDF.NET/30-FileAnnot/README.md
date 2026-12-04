@@ -24,8 +24,6 @@ Attach a file as a **page annotation** (`Page.AddFileAnnot`). For document-level
 dotnet run --project MuPDF.NET\30-FileAnnot
 ```
 
-Recreate the fixtures: `python Test/create_file_annot.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `Page.AddFileAnnot`

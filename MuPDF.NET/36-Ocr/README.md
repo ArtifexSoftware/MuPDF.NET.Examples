@@ -1,12 +1,17 @@
 # 36-Ocr
 
-Compare Markdown extraction with OCR off vs on (`Document.ToMarkdown`). Requires `MuPDF4LLM.SetLayout(true)`, the optional layout worker, and an OCR engine.
+OCR four fixtures with the APIs from the MuPDF.NET OCR page: layout `ToMarkdown`, native `GetText` vs hybrid `GetTextPageOcr(full: false)` (native text and image OCR together), multilingual `ocrLanguage`, a custom `ocrFunction` (pseudo engine), full-page Tesseract, and `Pixmap.PdfOCR2Bytes`.
 
-Uses a dedicated image-only `ocr-scan.pdf` (copier scan: speckle, JPEG, faint COPY stamp). Without OCR the page has no text layer. `forceOcr: true` because a noisy scan can fail the layout heuristic. Layout tags `# NORTH PIER` when RapidOCR returns a large title box.
+| Fixture | What it is |
+|--|--|
+| `ocr-scan.pdf` | Image-only copier scan. `GetText` is empty. The layout heuristic skips it; `forceOcr: true` still OCRs it. |
+| `ocr-hybrid.pdf` | Native North Pier text plus a scanned slip image. `GetText` is the native lines; `GetTextPageOcr(full: false)` keeps those lines and OCRs the slip in one string. |
+| `ocr-mixed.pdf` | Native lines plus a clean image. `useOcr: false` omits the image lines. `useOcr: false` with `forceOcr: true` still reads them, same as `forceOcr: true`. |
+| `ocr-multilingual.pdf` | Image-only English / German / French scan. `ocrLanguage: "eng+deu"`. |
 
-## Sample method
+## Sample methods
 
-`Ocr()` in `Program.cs`.
+`ProbeEngines()`, `OcrScanOffVsOn()`, `OcrUseVsForce()`, `OcrHybrid()`, `OcrHybridTogether()`, `OcrMultilingual()`, `OcrAdaptor()`, `OcrDocumentPage()`, `OcrImageToPdf()` in `Program.cs`.
 
 ## Package
 
@@ -14,16 +19,17 @@ Uses a dedicated image-only `ocr-scan.pdf` (copier scan: speckle, JPEG, faint CO
 
 ## Prerequisites
 
-- Same layout setup as `33-ToJsonLayout`. Without layout, the sample prints `LAYOUT_UNAVAILABLE` and skips.
-- OCR engine: RapidOCR on .NET 8, or Tesseract `TESSDATA_PREFIX`. Without either, the sample prints `OCR_UNAVAILABLE`.
+- Same layout setup as `33-ToJsonLayout` for `ToMarkdown` OCR. Without layout, those methods print `LAYOUT_UNAVAILABLE` and skip.
+- OCR engine: RapidOCR on .NET 8, or Tesseract. Without either, layout methods print `OCR_UNAVAILABLE`. `OcrAdaptor()` does not need those engines: it passes a pseudo `ocrFunction`.
+- Tesseract + tessdata for `GetTextPageOcr` and `PdfOCR2Bytes`. Without Tesseract those methods print `TESSERACT_UNAVAILABLE`.
 
 ## Input / output
 
 | | Path |
 |--|------|
-| Input | `Input/MuPDF.NET/ocr-scan.pdf` |
-| Output | `Output/MuPDF.NET/36-Ocr/ocr-off.md`, `ocr-on.md`, `page.png` |
-| Expected | `ocr-off.md` + `ocr-on.md` + summary + PNG SHA-256 |
+| Input | `Input/MuPDF.NET/ocr-scan.pdf`, `ocr-hybrid.pdf`, `ocr-mixed.pdf`, `ocr-multilingual.pdf` |
+| Output | `Output/MuPDF.NET/36-Ocr/` (`ocr-off.md`, `ocr-on.md`, `ocr-heuristic.md`, `ocr-force.md`, `ocr-force-ignores-use.md`, `ocr-mixed-off.md`, `ocr-mixed-heuristic.md`, `ocr-mixed-force.md`, `ocr-mixed-force-ignores-use.md`, `ocr-hybrid-together.txt`, `ocr-multilingual.md`, `ocr-adaptor.md`, `ocr-images.pdf`, page PNGs) |
+| Expected | `ocr.txt` + Markdown + `ocr-images.summary.txt` + PNG SHA-256 |
 
 ## Run
 
@@ -31,15 +37,14 @@ Uses a dedicated image-only `ocr-scan.pdf` (copier scan: speckle, JPEG, faint CO
 dotnet run --project MuPDF.NET\36-Ocr
 ```
 
-Recreate the fixture: `python Test/create_ocr_pdf.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
-- `MuPDF4LLM.LayoutAvailable`
 - `Utils.RapidOcrAvailable`
 - `Utils.TESSDATA_PREFIX`
-- `MuPDF4LLM.SetLayout(true)`
-- `Document.ToMarkdown(..., useOcr: false|true, forceOcr: true)`
+- `MuPDF4LLM.LayoutAvailable` / `MuPDF4LLM.SetLayout(true)`
+- `Document.ToMarkdown(..., useOcr, forceOcr, ocrLanguage, ocrFunction)` — `OcrUseVsForce` runs all four `useOcr` / `forceOcr` pairs on `ocr-scan.pdf` and `ocr-mixed.pdf`
+- `Page.GetText` / `Page.GetTextPageOcr`
+- `Pixmap.PdfOCR2Bytes`
 
 ## Related
 

@@ -25,8 +25,6 @@ Unlock Office, then open DOCX and HWPX with `Document.Open`.
 | Output | `Output/MuPDF.NET.Office/02-OpenHwpxDocx/open.txt` |
 | Expected | `open.txt` + dump |
 
-Recreate the fixtures: `python Test/create_office_open_docs.py` from the Work root.
-
 ## Run
 
 ```powershell

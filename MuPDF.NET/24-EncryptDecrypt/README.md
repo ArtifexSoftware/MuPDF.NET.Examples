@@ -24,8 +24,6 @@ Save a PDF with AES-256 encryption, authenticate, then save without encryption.
 dotnet run --project MuPDF.NET\24-EncryptDecrypt
 ```
 
-Recreate the fixture: `python Test/create_encrypt_decrypt_pdf.py` from `D:\Artifex\Work`.
-
 Passwords on `encrypted.pdf`: user `user-secret`, owner `owner-secret`.
 
 ## APIs used

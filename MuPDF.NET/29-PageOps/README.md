@@ -26,8 +26,6 @@ To **merge / extract via InsertPdf only**, see [`02-PagesMergeSplit`](../02-Page
 dotnet run --project MuPDF.NET\29-PageOps
 ```
 
-Recreate the fixtures: `python Test/create_page_ops_pdf.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `Document.InsertPdf`

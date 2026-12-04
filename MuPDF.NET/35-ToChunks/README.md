@@ -30,8 +30,6 @@ Uses the same `bulletin.pdf` as [`32-ToMarkdown`](../32-ToMarkdown/), [`33-ToJso
 dotnet run --project MuPDF.NET\35-ToChunks
 ```
 
-Recreate the fixture: `python Test/create_bulletin_pdf.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `MuPDF4LLM.LayoutAvailable`

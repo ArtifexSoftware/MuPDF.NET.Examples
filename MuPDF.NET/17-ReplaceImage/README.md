@@ -28,8 +28,6 @@ To **add** a new image, see [`09-InsertImage`](../09-InsertImage/).
 dotnet run --project MuPDF.NET\17-ReplaceImage
 ```
 
-Recreate the fixture with `python Test/create_images_pdf.py`.
-
 ## APIs used
 
 - `Page.GetImages`

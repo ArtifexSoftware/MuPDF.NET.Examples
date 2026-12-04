@@ -42,8 +42,6 @@ For simple device-colorspace conversion of page content, see [`05-Recolor`](../0
 dotnet run --project MuPDF.NET\19-ColorManagement
 ```
 
-Recreate the fixture with `python Test/create_color_managed_pdf.py`.
-
 ## APIs used
 
 - `Page.GetPixmap` (`Colorspace.Rgb` / `Gray` / `Cmyk`)

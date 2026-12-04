@@ -26,8 +26,6 @@ Uses a dedicated `north-pier.md` (heading, paragraph, list, berth table). `pageR
 dotnet run --project MuPDF.NET\40-MarkdownToPdf
 ```
 
-Recreate the fixture: `python Test/create_north_pier_md.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `Utils.MarkdownToPdf` (`pageRect`, `margins`, `outputPath`)
