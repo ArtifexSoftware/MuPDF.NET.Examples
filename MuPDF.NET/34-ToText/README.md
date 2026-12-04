@@ -1,5 +1,7 @@
 # 34-ToText
 
+Documentation: [34-ToText](https://mupdfnet.readthedocs.io/en/latest/examples/totext/index.html).
+
 Convert a PDF to plain text with `Document.ToText`. Requires `MuPDF4LLM.SetLayout(true)` and the optional layout worker.
 
 Uses the same `bulletin.pdf` as [`32-ToMarkdown`](../32-ToMarkdown/) and [`33-ToJsonLayout`](../33-ToJsonLayout/).

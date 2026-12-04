@@ -1,5 +1,7 @@
 # 03-RenderPixmap
 
+Documentation: [03-RenderPixmap](https://mupdfnet.readthedocs.io/en/latest/examples/render/index.html).
+
 Render page 1 of `color-shapes.pdf` to a PNG pixmap at 2× zoom.
 
 `color-shapes.pdf` is a one-page RGB board (hue bar, swatches, circle, round rect, triangle).

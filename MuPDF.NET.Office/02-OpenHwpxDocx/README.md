@@ -1,5 +1,7 @@
 # 02-OpenHwpxDocx
 
+Documentation: [02-OpenHwpxDocx](https://mupdfnet.readthedocs.io/en/latest/examples/office/openhwpx.html).
+
 Unlock Office, then open DOCX and HWPX with `Document.Open`.
 
 `pier-notice.docx` is a three-page North Pier notice (standing orders, berth schedule, tide note). Restricted mode still loads all three pages. `pier-notice.hwpx` is a one-page Hancom HWPX berth notice. The sample never prints the license key. Page text in the listing is collapsed whitespace so the baseline stays portable.

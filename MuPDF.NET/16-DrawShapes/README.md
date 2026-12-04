@@ -1,5 +1,7 @@
 # 16-DrawShapes
 
+Documentation: [16-DrawShapes](https://mupdfnet.readthedocs.io/en/latest/examples/shapes/index.html).
+
 Draw several vector shapes on a new page: line, rectangle, circle, oval, polyline, Bézier, zigzag, and sector.
 
 ## Sample method

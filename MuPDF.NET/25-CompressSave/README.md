@@ -1,5 +1,7 @@
 # 25-CompressSave
 
+Documentation: [25-CompressSave](https://mupdfnet.readthedocs.io/en/latest/examples/compress/index.html).
+
 Save with compression options (`garbage`, `deflate`, `useObjstms`) per the Compressing Files guide.
 
 ## Sample method

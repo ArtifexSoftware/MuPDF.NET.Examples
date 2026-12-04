@@ -1,5 +1,7 @@
 # 13-EmbeddedFiles
 
+Documentation: [13-EmbeddedFiles](https://mupdfnet.readthedocs.io/en/latest/examples/embedded/index.html).
+
 Attach `note.txt` to `Blank.pdf` and list embedded attachments.
 
 ## Sample method

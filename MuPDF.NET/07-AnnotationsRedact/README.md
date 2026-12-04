@@ -1,5 +1,7 @@
 # 07-AnnotationsRedact
 
+Documentation: [07-AnnotationsRedact](https://mupdfnet.readthedocs.io/en/latest/examples/annotations/index.html).
+
 Add a text note, a rectangle annotation, and apply a redaction.
 
 ## Package

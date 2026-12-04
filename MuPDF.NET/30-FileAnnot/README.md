@@ -1,5 +1,7 @@
 # 30-FileAnnot
 
+Documentation: [30-FileAnnot](https://mupdfnet.readthedocs.io/en/latest/examples/fileannot/index.html).
+
 Attach a file as a **page annotation** (`Page.AddFileAnnot`). For document-level EmbeddedFiles, see [`13-EmbeddedFiles`](../13-EmbeddedFiles/).
 
 ## Sample method

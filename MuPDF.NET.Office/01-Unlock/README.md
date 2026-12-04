@@ -1,5 +1,7 @@
 # 01-Unlock
 
+Documentation: [01-Unlock](https://mupdfnet.readthedocs.io/en/latest/examples/office/unlock.html).
+
 Unlock Office document support and inspect font search directories.
 
 `MuPDFOffice.Unlock` enables DOCX/HWPX (and other Office) handling on the shared MuPDF context. Empty / unset `MUPDF_OFFICE_KEY` is restricted mode (first 3 pages). The sample never prints the key. `fontPathAuto` is `true` so Unlock adds system font directories. `GetFontPath` returns those directories; the listing prints each path. Paths are machine-specific, so Expected only records `unlocked` and whether at least one directory was registered.

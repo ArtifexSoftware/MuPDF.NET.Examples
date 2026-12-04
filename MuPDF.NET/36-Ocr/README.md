@@ -1,5 +1,7 @@
 # 36-Ocr
 
+Documentation: [36-Ocr](https://mupdfnet.readthedocs.io/en/latest/examples/ocr/index.html).
+
 OCR four fixtures with the APIs from the MuPDF.NET OCR page: layout `ToMarkdown`, native `GetText` vs hybrid `GetTextPageOcr(full: false)` (native text and image OCR together), multilingual `ocrLanguage`, a custom `ocrFunction` (pseudo engine), full-page Tesseract, and `Pixmap.PdfOCR2Bytes`.
 
 | Fixture | What it is |

@@ -1,5 +1,7 @@
 # 17-ReplaceImage
 
+Documentation: [17-ReplaceImage](https://mupdfnet.readthedocs.io/en/latest/examples/replace/index.html).
+
 Replace the first image on `images.pdf` with `Page.ReplaceImage`.
 
 `images.pdf` is a two-image fixture (`triangle.png` and `rectangle.png`). The sample swaps the first xref (`triangle.png`) with `circle.png`. `ReplaceImage` keeps the old draw matrix.

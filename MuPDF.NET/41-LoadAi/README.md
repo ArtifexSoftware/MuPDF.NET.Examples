@@ -1,5 +1,7 @@
 # 41-LoadAi
 
+Documentation: [41-LoadAi](https://mupdfnet.readthedocs.io/en/latest/examples/loadai/index.html).
+
 Index PDFs with `Utils.LoadAiAsync`, then **Ask**, **Summarize**, **Search**, **AddDocuments**, and **RemoveDocument**.
 
 Uses two dedicated North Pier PDFs (`pier-orders.pdf`, `pier-schedule.pdf`). `MuPDF4LLM.SetLayout(false)` selects the classic extract path. `CreateDevelopmentAiOptions` uses hash embeddings and an in-memory index. `ExampleRagChatClient` is a local `IChatClient` so `dotnet run` needs **no API keys**. Swap that client for OpenAI, Azure, or Ollama — the MuPDF.NET extract/RAG API stays the same.

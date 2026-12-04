@@ -1,5 +1,7 @@
 # 43-FormFields
 
+Documentation: [43-FormFields](https://mupdfnet.readthedocs.io/en/latest/examples/formfields/index.html).
+
 List the PDF AcroForm with `Document.GetFormFields`, then change values and export CSV / JSON.
 
 Each feature is its own method in `Program.cs` (`FieldCounts`, `ListFields`, `SetFieldValue`, `ExportCsv`, and the others). `FormFields()` opens `widgets.pdf` and runs those methods.

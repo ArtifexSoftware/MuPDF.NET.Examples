@@ -1,5 +1,7 @@
 # 33-ToJsonLayout
 
+Documentation: [33-ToJsonLayout](https://mupdfnet.readthedocs.io/en/latest/examples/json/index.html).
+
 Convert a PDF to layout JSON with `Document.ToJson`. Requires `MuPDF4LLM.SetLayout(true)` and the optional layout worker.
 
 Uses the same `bulletin.pdf` as [`32-ToMarkdown`](../32-ToMarkdown/).

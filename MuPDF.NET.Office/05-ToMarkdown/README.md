@@ -1,5 +1,7 @@
 # 05-ToMarkdown
 
+Documentation: [05-ToMarkdown](https://mupdfnet.readthedocs.io/en/latest/examples/office/tomarkdown.html).
+
 Unlock Office, then run `Document.ToMarkdown` on an HWPX path (same extract API as PDF).
 
 `pier-notice.hwpx` is the same one-page Hancom HWPX berth notice as 02-OpenHwpxDocx. `MuPDF4LLM.SetLayout(false)` selects the classic extract path (no layout worker). `useOcr` is `false` because this document is already text. This is `Document.ToMarkdown` after Unlock, not `MuPDFOffice.ToMarkdown`. The listing is UTF-8 without a BOM. The sample never prints the license key.

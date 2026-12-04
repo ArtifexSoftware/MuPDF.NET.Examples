@@ -1,5 +1,7 @@
 # 14-Metadata
 
+Documentation: [14-Metadata](https://mupdfnet.readthedocs.io/en/latest/examples/metadata/index.html).
+
 Read `basic.pdf` metadata, update it with `SetMetadata`, and print before / after.
 
 ## Sample method

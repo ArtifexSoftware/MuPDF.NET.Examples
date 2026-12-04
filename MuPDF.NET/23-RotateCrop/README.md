@@ -1,5 +1,7 @@
 # 23-RotateCrop
 
+Documentation: [23-RotateCrop](https://mupdfnet.readthedocs.io/en/latest/examples/rotate/index.html).
+
 Rotate a page (`Page.SetRotation`) and set a crop box (`Page.SetCropBox`).
 
 ## Sample method

@@ -1,5 +1,7 @@
 # 09-InsertImage
 
+Documentation: [09-InsertImage](https://mupdfnet.readthedocs.io/en/latest/examples/insert/index.html).
+
 **Insert** a new image onto a page (`Page.InsertImage`).
 
 To **swap** an existing image xref, see [`17-ReplaceImage`](../17-ReplaceImage/).

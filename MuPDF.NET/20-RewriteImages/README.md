@@ -1,5 +1,7 @@
 # 20-RewriteImages
 
+Documentation: [20-RewriteImages](https://mupdfnet.readthedocs.io/en/latest/examples/rewrite/index.html).
+
 Downsample and recompress images in a PDF (`Document.RewriteImages`).
 
 `rewrite-images.pdf` is a one-page fixture with four 360 DPI rasters (color PNG, color JPEG, gray PNG, bitonal PNG). The sample subsamples images above 100 DPI down to 72 DPI and recompresses at JPEG quality 33.

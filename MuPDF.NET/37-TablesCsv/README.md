@@ -1,5 +1,7 @@
 # 37-TablesCsv
 
+Documentation: [37-TablesCsv](https://mupdfnet.readthedocs.io/en/latest/examples/tablescsv/index.html).
+
 Detect tables on a page and write the first table as CSV (`Page.GetTables`, `Table.Extract`).
 
 Uses a dedicated ruled `tables-csv.pdf` (North Pier berth grid). Cells with spaces are quoted in the CSV.

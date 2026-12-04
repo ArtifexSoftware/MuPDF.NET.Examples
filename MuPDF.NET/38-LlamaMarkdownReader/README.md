@@ -1,5 +1,7 @@
 # 38-LlamaMarkdownReader
 
+Documentation: [38-LlamaMarkdownReader](https://mupdfnet.readthedocs.io/en/latest/examples/llamareader/index.html).
+
 Load LlamaIndex-compatible documents (one per page) via `Utils.LlamaMarkdownReader`.
 
 Uses a dedicated two-page `llama-pages.pdf` (North Pier standing orders + berth schedule). `MuPDF4LLM.SetLayout(false)` selects the classic extract path.

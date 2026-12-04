@@ -1,5 +1,7 @@
 # 42-SearchForFuzzy
 
+Documentation: [42-SearchForFuzzy](https://mupdfnet.readthedocs.io/en/latest/examples/searchfuzzy/index.html).
+
 Fall back from exact `Page.SearchFor` to approximate `Page.SearchForFuzzy` (Levenshtein edit distance).
 
 Uses the same one-page `bulletin.pdf` as [32-ToMarkdown](../32-ToMarkdown/) (North Pier bulletin: checklist, berth table, spare list). The sample searches for the misspelled `standing ordres`. Exact search finds nothing; fuzzy search with `maxEdits: 2` returns `standing orders`. `Distance` is 2 because transposing `r`/`e` in `ordres` vs `orders` costs two edits. `maxEdits` must be 0 through 14 for this 15-character query (`maxEdits: 1` would miss it).

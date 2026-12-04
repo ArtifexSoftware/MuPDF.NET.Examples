@@ -1,5 +1,7 @@
 # 18-ZugferdEmbedded
 
+Documentation: [18-ZugferdEmbedded](https://mupdfnet.readthedocs.io/en/latest/examples/zugferd/index.html).
+
 Embed Factur-X / ZUGFeRD XML into an invoice PDF with PDF EmbeddedFiles.
 
 `zugferd.pdf` is a one-page invoice fixture with no attachments. The sample adds `factur-x.xml` as `factur-x.xml`, then extracts it again to confirm a round-trip.

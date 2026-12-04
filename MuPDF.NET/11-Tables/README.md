@@ -1,5 +1,7 @@
 # 11-Tables
 
+Documentation: [11-Tables](https://mupdfnet.readthedocs.io/en/latest/examples/tables/index.html).
+
 Detect tables on page 1 of `tables.pdf` and export them as Markdown.
 
 ## Sample method
