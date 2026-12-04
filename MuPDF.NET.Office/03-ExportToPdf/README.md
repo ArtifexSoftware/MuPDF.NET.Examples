@@ -25,8 +25,6 @@ Export an Office document (DOCX) to PDF with `MuPDFOffice.ToPdf`.
 | Output | `Output/MuPDF.NET.Office/03-ExportToPdf/pier-yard.pdf` |
 | Expected | `export.txt` + dump |
 
-Recreate the fixture: `python Test/create_office_export_docx.py` from the Work root.
-
 ## Run
 
 ```powershell

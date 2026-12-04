@@ -24,8 +24,6 @@ Rotate a page (`Page.SetRotation`) and set a crop box (`Page.SetCropBox`).
 dotnet run --project MuPDF.NET\23-RotateCrop
 ```
 
-Recreate the fixture: `python Test/create_rotate_crop_pdf.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `Page.SetRotation`

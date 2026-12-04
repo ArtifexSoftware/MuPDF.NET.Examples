@@ -26,8 +26,6 @@ To **place an image on a page that already has a size**, see [`09-InsertImage`](
 dotnet run --project MuPDF.NET\27-ImageToPdf
 ```
 
-Recreate the fixture: `python Test/create_image_to_pdf.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `Pixmap` (from image file)

@@ -31,8 +31,6 @@ In `Program.cs`:
 dotnet run --project MuPDF.NET\38-LlamaMarkdownReader
 ```
 
-Recreate the fixture: `python Test/create_llama_pages_pdf.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `MuPDF4LLM.SetLayout(false)` — classic RAG markdown (stable Expected/)

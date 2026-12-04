@@ -32,8 +32,6 @@ To **render one page sequentially**, see [`03-RenderPixmap`](../03-RenderPixmap/
 dotnet run --project MuPDF.NET\31-ParallelPixmap
 ```
 
-Recreate the fixtures: `python Test/create_parallel_pixmap_pdfs.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `Document.Open` (one per worker)

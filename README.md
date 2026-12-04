@@ -111,7 +111,7 @@ Each project folder has its own `README.md` (what it shows, inputs, how to run, 
 | Convert a PDF to layout JSON | `33-ToJsonLayout` (`bulletin.pdf`, layout worker) |
 | Convert a PDF to plain text | `34-ToText` (`bulletin.pdf`, layout worker) |
 | Split a PDF into retrieval chunks | `35-ToChunks` (`bulletin.pdf`, layout worker) |
-| OCR a scanned page to Markdown | `36-Ocr` (`ocr-scan.pdf`, layout worker) |
+| OCR a scan, hybrid text+image, mixed native+image, and multilingual page | `36-Ocr` (`ocr-scan.pdf`, `ocr-hybrid.pdf`, `ocr-mixed.pdf`, `ocr-multilingual.pdf`, layout worker) |
 | Detect a table and write CSV | `37-TablesCsv` (`tables-csv.pdf`) |
 | Load LlamaIndex documents (one per page) | `38-LlamaMarkdownReader` (`llama-pages.pdf`) |
 | Approximate text search | `42-SearchForFuzzy` |

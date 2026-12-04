@@ -26,8 +26,6 @@ List images on a page (`Page.GetImages`) and write each stream to disk (`Documen
 dotnet run --project MuPDF.NET\21-ExtractImages
 ```
 
-Recreate the fixture with `python Test/create_extract_images_pdf.py`.
-
 ## APIs used
 
 - `Page.GetImages`

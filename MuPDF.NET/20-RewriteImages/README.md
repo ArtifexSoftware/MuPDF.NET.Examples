@@ -26,8 +26,6 @@ Downsample and recompress images in a PDF (`Document.RewriteImages`).
 dotnet run --project MuPDF.NET\20-RewriteImages
 ```
 
-Recreate the fixture with `python Test/create_rewrite_images_pdf.py`.
-
 ## APIs used
 
 - `Document.RewriteImages`

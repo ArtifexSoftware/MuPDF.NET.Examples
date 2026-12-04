@@ -24,8 +24,6 @@ Save with compression options (`garbage`, `deflate`, `useObjstms`) per the Compr
 dotnet run --project MuPDF.NET\25-CompressSave
 ```
 
-Recreate the fixture: `python Test/create_compress_save_pdf.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `Document.Save` (`garbage`, `deflate`, `deflateImages`, `deflateFonts`, `useObjstms`)

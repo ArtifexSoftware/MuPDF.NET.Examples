@@ -24,8 +24,6 @@ Add a centered image watermark on each page (`Page.InsertImage`).
 dotnet run --project MuPDF.NET\26-Watermark
 ```
 
-Recreate the fixtures: `python Test/create_watermark_pdf.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `Page.InsertImage` (`filename` / `xref`, `overlay`)

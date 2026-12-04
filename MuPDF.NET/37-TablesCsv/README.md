@@ -26,8 +26,6 @@ Uses a dedicated ruled `tables-csv.pdf` (North Pier berth grid). Cells with spac
 dotnet run --project MuPDF.NET\37-TablesCsv
 ```
 
-Recreate the fixture: `python Test/create_tables_csv_pdf.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `Page.GetTables` (`lines_strict` strategy)

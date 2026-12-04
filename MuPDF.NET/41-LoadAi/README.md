@@ -32,8 +32,6 @@ In `Program.cs`:
 dotnet run --project MuPDF.NET\41-LoadAi
 ```
 
-Recreate the fixtures: `python Test/create_load_ai_pdfs.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `MuPDF4LLM.SetLayout(false)`

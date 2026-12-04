@@ -24,8 +24,6 @@ Apply an `ImageFilterPipeline` (median) to a pixmap and save a PNG.
 dotnet run --project MuPDF.NET\28-ImageFilters
 ```
 
-Recreate the fixture: `python Test/create_image_filters_png.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `ImageFilterPipeline.AddMedian`

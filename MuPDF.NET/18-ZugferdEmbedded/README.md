@@ -28,8 +28,6 @@ To attach a generic file (not ZUGFeRD), see [`13-EmbeddedFiles`](../13-EmbeddedF
 dotnet run --project MuPDF.NET\18-ZugferdEmbedded
 ```
 
-Recreate the fixtures with `python Test/create_zugferd_pdf.py`.
-
 ## APIs used
 
 - `Document.GetEmbeddedFileNames`

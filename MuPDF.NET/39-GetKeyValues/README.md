@@ -26,8 +26,6 @@ Uses the same one-page `widgets.pdf` as [08-FormWidgets](../08-FormWidgets/) (te
 dotnet run --project MuPDF.NET\39-GetKeyValues
 ```
 
-Recreate the fixture: `python Test/create_widgets_pdf.py` from `D:\Artifex\Work`.
-
 ## APIs used
 
 - `Utils.GetKeyValues` (`includeXrefs` is `false`)
