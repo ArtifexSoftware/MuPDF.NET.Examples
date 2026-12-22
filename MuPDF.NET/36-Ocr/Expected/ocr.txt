@@ -149,7 +149,7 @@ adaptorCharCount=53
 PSEUDO OCR NORTH PIER Berth 4 is open. Tide 07:40. 
 
 
-pageOcrCharCount=466
+pageOcrCharCount=478
 === GetTextPageOcr full true ===
 NORTHPIER.
 9
@@ -162,35 +162,34 @@ NE
 sige
 _ Berth
 4 is open: Tide 07:40. Wid SW 12kn.
-Resaee
-» Unloact timber before rool inspect the crane rail. rye
-aoe ¢
+Srareis
+: Unload timber before ooh. inspect the crané rail, Panes
+Seay opr
+celled
 :
-pos
-.
 Spare list at the north gate:
-Senet
-te
-yo
-Peete
-tr
+Bees
+Goh
+Are
+rata reer a ee)
+Ait
+co
+“42 bolts
+12 nuts 2 shackles
+ehaeiegs
 ae
-‘49 bots
-12nuts 2sheckles
-=
-Be
-ete
-EE,
-* Next shift starts at 13:00. Keep this Copy.
+ck
+thy
+’ Next shift starts at 13:00. Keep this Copy.
 .g
 0
-os
-oe Sule
-es
+os Seles
+oe!
 _ with the noon report: File with the minutes...
-Solel
-SeaeoiGai tires
-Nerth Pier -.Berth 4 ~ starining orders”
+Ba
+Mere
+:
+Nerth Pier -.Berth 4 - staring orders”
 =
 SE
 sae

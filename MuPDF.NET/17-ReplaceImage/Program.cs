@@ -74,6 +74,7 @@ internal static class Program
             DumpImage(page, xref);
 
             // ReplaceImage copies the new image onto the same xref (draw matrix stays).
+            // circle.png is Device RGB; MuPDF 1.28.7 writes /DeviceRGB, not /ICCBased.
             page.ReplaceImage(xref, filename: replacementPath);
 
             Console.WriteLine("---after---");

@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Text;
 using MuPDF.NET;
 using MuPDF.NET.Examples.Common;
@@ -17,26 +18,31 @@ internal static class Program
     static void FormFields()
     {
         string input = ExamplePaths.MuPdfNetInput("widgets.pdf");
+        string recalcInput = ExamplePaths.MuPdfNetInput("recalculate-form.pdf");
         string csvPath = ExamplePaths.Output("MuPDF.NET", "43-FormFields", "fields.csv");
         string jsonPath = ExamplePaths.Output("MuPDF.NET", "43-FormFields", "fields.json");
         string png = ExamplePaths.Output("MuPDF.NET", "43-FormFields", "formfields.png");
+        string recalcPdf = ExamplePaths.Output("MuPDF.NET", "43-FormFields", "recalculate.pdf");
+        string recalcBeforePng = ExamplePaths.Output("MuPDF.NET", "43-FormFields", "recalculate-before.png");
+        string recalcPng = ExamplePaths.Output("MuPDF.NET", "43-FormFields", "recalculate.png");
         var check = new ResultCheck("MuPDF.NET", "43-FormFields");
         var sb = new StringBuilder();
 
         ConsoleEx.Info($"Opened: {input}");
-        using (var doc = Document.Open(input))
+        ConsoleEx.Info($"Opened: {recalcInput}");
+        var previous = Console.Out;
+        using (var capture = new StringWriter(sb))
         {
-            using (Page page = doc[0])
-            using (Pixmap pix = page.GetPixmap(matrix: new Matrix(2, 2)))
-                pix.Save(png);
-
-            var fields = doc.GetFormFields();
-            var previous = Console.Out;
-            using (var capture = new StringWriter(sb))
+            Console.SetOut(capture);
+            try
             {
-                Console.SetOut(capture);
-                try
+                using (var doc = Document.Open(input))
                 {
+                    using (Page page = doc[0])
+                    using (Pixmap pix = page.GetPixmap(matrix: new Matrix(2, 2)))
+                        pix.Save(png);
+
+                    var fields = doc.GetFormFields();
                     FieldCounts(fields);
                     ListFields(fields);
                     ListTerminalFields(fields);
@@ -48,10 +54,12 @@ internal static class Program
                     ExportJson(fields, jsonPath);
                     ExportCsv(fields, csvPath);
                 }
-                finally
-                {
-                    Console.SetOut(previous);
-                }
+
+                RecalculateForm(recalcInput, recalcPdf);
+            }
+            finally
+            {
+                Console.SetOut(previous);
             }
         }
 
@@ -61,17 +69,31 @@ internal static class Program
         {
             // FromCsv/FromDicts/FromJson print extra status lines; keep one line per sample method.
             if (line.StartsWith("from_csv(", StringComparison.Ordinal)
-                || line.StartsWith("Fields successfully updated:", StringComparison.Ordinal))
+                || line.StartsWith("Fields successfully updated:", StringComparison.Ordinal)
+                || line.StartsWith("invalid font", StringComparison.Ordinal))
                 continue;
             dump.Append(line).Append('\n');
         }
 
         Console.Write(dump.ToString());
 
+        using (var beforeDoc = Document.Open(recalcInput))
+        using (Page beforePage = beforeDoc[0])
+        using (Pixmap pix = beforePage.GetPixmap(matrix: new Matrix(2, 2), annots: true))
+            pix.Save(recalcBeforePng);
+
+        using (var recalcDoc = Document.Open(recalcPdf))
+        using (Page recalcPage = recalcDoc[0])
+        using (Pixmap pix = recalcPage.GetPixmap(matrix: new Matrix(2, 2), annots: true))
+            pix.Save(recalcPng);
+
         check.Text(dump.ToString(), "formfields.txt");
         check.Text(File.ReadAllText(csvPath), "fields.csv");
         check.Text(File.ReadAllText(jsonPath), "fields.json");
         check.FileSha256(png, "formfields.png.sha256");
+        check.Properties(PdfFingerprint.FromFile(recalcPdf), "recalculate.summary.txt");
+        check.FileSha256(recalcBeforePng, "recalculate-before.png.sha256");
+        check.FileSha256(recalcPng, "recalculate.png.sha256");
         check.Finish();
     }
 
@@ -187,4 +209,36 @@ internal static class Program
         Console.WriteLine($"csvChars={csv.Length}");
     }
     // doc-end:ExportCsv
+
+    // doc-start:RecalculateForm
+    /// <summary>Rebuild widget appearances after JavaScript cross-field calculations</summary>
+    static void RecalculateForm(string inputPath, string outputPath)
+    {
+        using (var doc = Document.Open(inputPath))
+        using (Page page = doc[0])
+        {
+            Console.WriteLine("---before---");
+            DumpWidgets(page);
+
+            var fields = doc.GetFormFields();
+            // RecalculateForm runs /AA/C JavaScript and rebuilds widget appearances.
+            // Document.RecalculateForm is the same method on the owning document.
+            fields.RecalculateForm();
+
+            Console.WriteLine("---after---");
+            DumpWidgets(page);
+
+            doc.Save(outputPath);
+        }
+    }
+    // doc-end:RecalculateForm
+
+    // doc-start:DumpWidgets
+    /// <summary>Print each widget name and value</summary>
+    static void DumpWidgets(Page page)
+    {
+        foreach (Widget w in page.Widgets().OrderBy(w => w.FieldName ?? "", StringComparer.Ordinal))
+            Console.WriteLine($"{w.FieldName}={w.FieldValue ?? ""}");
+    }
+    // doc-end:DumpWidgets
 }

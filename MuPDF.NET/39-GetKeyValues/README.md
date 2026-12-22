@@ -35,4 +35,4 @@ dotnet run --project MuPDF.NET\39-GetKeyValues
 ## Related
 
 - [`08-FormWidgets`](../08-FormWidgets/) — same PDF, `Page.Widgets` lists each widget instance (name, type, value)
-- [`43-FormFields`](../43-FormFields/) — same PDF, `Document.GetFormFields` (document-wide names, types, CSV)
+- [`43-FormFields`](../43-FormFields/) — same PDF, `Document.GetFormFields` (document-wide names, types, CSV) and `Document.RecalculateForm`

@@ -29,4 +29,12 @@ country=Japan
 email=ada@artifex.com
 jsonChars=939
 csvChars=357
+---before---
+Customer.Fullname=
+Customer.Name.First=John
+Customer.Name.Last=Doe
+---after---
+Customer.Fullname=John Doe
+Customer.Name.First=John
+Customer.Name.Last=Doe
 
