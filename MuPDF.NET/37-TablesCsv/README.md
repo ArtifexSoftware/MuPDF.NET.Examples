@@ -35,5 +35,5 @@ dotnet run --project MuPDF.NET\37-TablesCsv
 
 ## Related
 
-- [`11-Tables`](../11-Tables/) — same finder, Markdown instead of CSV
+- [`11-Tables`](../11-Tables/) — same finder; Markdown, HTML, boxes, header, and refine placements
 - [`32-ToMarkdown`](../32-ToMarkdown/) — whole PDF to Markdown (includes a berth table)

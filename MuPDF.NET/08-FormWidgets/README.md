@@ -29,5 +29,5 @@ dotnet run --project MuPDF.NET\08-FormWidgets
 
 ## Related
 
-- [`43-FormFields`](../43-FormFields/) — same PDF, `Document.GetFormFields` (document-wide names, types, CSV)
+- [`43-FormFields`](../43-FormFields/) — same PDF, `Document.GetFormFields` (document-wide names, types, CSV) and `Document.RecalculateForm`
 - [`39-GetKeyValues`](../39-GetKeyValues/) — same PDF, `Utils.GetKeyValues` returns field name → value bags
