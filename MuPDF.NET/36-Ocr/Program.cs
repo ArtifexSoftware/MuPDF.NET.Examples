@@ -100,7 +100,7 @@ internal static class Program
 
         // RapidOCR ToMarkdown is the portable golden. GetTextPageOcr / PdfOCR2Bytes
         // OCR text of noisy scans is not bit-identical across OS / Tesseract versions.
-        check.Text(dump.ToString(), "ocr.txt", OcrDumpShared);
+        CheckOcrTxt(check, dump.ToString());
         if (File.Exists(outputOff))
             check.Text(File.ReadAllText(outputOff), "ocr-off.md");
         if (File.Exists(outputOn))
@@ -147,6 +147,31 @@ internal static class Program
     }
 
     // help:skip — Tesseract OCR of noisy scans differs by OS; RapidOCR ToMarkdown does not.
+    static void CheckOcrTxt(ResultCheck check, string dump)
+    {
+        if (ExampleArgs.UpdateExpected)
+        {
+            check.Text(dump, "ocr.txt");
+            return;
+        }
+
+        string path = ExamplePaths.ExpectedFile("MuPDF.NET", "36-Ocr", "ocr.txt");
+        if (!File.Exists(path))
+        {
+            check.Equal(true, false, $"ocr.txt missing: {path}");
+            return;
+        }
+
+        string actual = OcrDumpShared(dump);
+        string expected = OcrDumpShared(File.ReadAllText(path));
+        check.Equal(
+            string.Equals(actual, expected, StringComparison.Ordinal)
+                ? "match"
+                : $"mismatch actual {actual.Length} expected {expected.Length}",
+            "match",
+            "ocr.txt");
+    }
+
     static string OcrDumpShared(string text)
     {
         var dst = new List<string>();
