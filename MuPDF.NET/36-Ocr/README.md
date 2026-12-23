@@ -23,7 +23,7 @@ OCR four fixtures with the APIs from the MuPDF.NET OCR page: layout `ToMarkdown`
 
 - Same layout setup as `33-ToJsonLayout` for `ToMarkdown` OCR. Without layout, those methods print `LAYOUT_UNAVAILABLE` and skip.
 - OCR engine: RapidOCR on .NET 8, or Tesseract. Without either, layout methods print `OCR_UNAVAILABLE`. `OcrAdaptor()` does not need those engines: it passes a pseudo `ocrFunction`.
-- Tesseract + tessdata for `GetTextPageOcr` and `PdfOCR2Bytes`. Without Tesseract those methods print `TESSERACT_UNAVAILABLE`.
+- Tesseract + tessdata for `GetTextPageOcr` and `PdfOCR2Bytes`. Without Tesseract those methods print `TESSERACT_UNAVAILABLE`. With Tesseract they still run; the harness does not bit-compare their OCR text (noisy scans differ by OS / Tesseract version). RapidOCR `ToMarkdown` is the portable golden. Ubuntu 22.04: `sudo apt install tesseract-ocr tesseract-ocr-eng` then `export TESSDATA_PREFIX=/usr/share/tesseract-ocr/4.00/tessdata` if you want those two APIs as well.
 
 ## Input / output
 

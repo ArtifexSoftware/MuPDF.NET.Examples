@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text;
 using MuPDF.NET;
 using MuPDF.NET.Examples.Common;
@@ -97,7 +98,9 @@ internal static class Program
 
         Console.Write(dump.ToString());
 
-        check.Text(dump.ToString(), "ocr.txt");
+        // RapidOCR ToMarkdown is the portable golden. GetTextPageOcr / PdfOCR2Bytes
+        // OCR text of noisy scans is not bit-identical across OS / Tesseract versions.
+        check.Text(dump.ToString(), "ocr.txt", OcrDumpShared);
         if (File.Exists(outputOff))
             check.Text(File.ReadAllText(outputOff), "ocr-off.md");
         if (File.Exists(outputOn))
@@ -116,14 +119,18 @@ internal static class Program
             check.Text(File.ReadAllText(outputMixedForce), "ocr-mixed-force.md");
         if (File.Exists(outputMixedForceIgnores))
             check.Text(File.ReadAllText(outputMixedForceIgnores), "ocr-mixed-force-ignores-use.md");
-        if (File.Exists(outputHybridTogether))
-            check.Text(File.ReadAllText(outputHybridTogether), "ocr-hybrid-together.txt");
+        CheckHybridTogether(check, hybrid, outputHybridTogether);
         if (File.Exists(outputMulti))
             check.Text(File.ReadAllText(outputMulti), "ocr-multilingual.md");
         if (File.Exists(outputAdaptor))
             check.Text(File.ReadAllText(outputAdaptor), "ocr-adaptor.md");
         if (File.Exists(outputOcrPdf))
-            check.Properties(PdfFingerprint.FromFile(outputOcrPdf), "ocr-images.summary.txt");
+        {
+            var fp = PdfFingerprint.FromFile(outputOcrPdf);
+            check.Properties(
+                new Dictionary<string, string> { ["pageCount"] = fp["pageCount"] },
+                "ocr-images.summary.txt");
+        }
         check.FileSha256(pngScan, "ocr-scan.png.sha256");
         check.FileSha256(pngHybrid, "ocr-hybrid.png.sha256");
         check.FileSha256(pngMixed, "ocr-mixed.png.sha256");
@@ -137,6 +144,75 @@ internal static class Program
         using Page page = doc[0];
         using Pixmap pix = page.GetPixmap(matrix: new Matrix(2, 2));
         pix.Save(pngPath);
+    }
+
+    // help:skip — Tesseract OCR of noisy scans differs by OS; RapidOCR ToMarkdown does not.
+    static string OcrDumpShared(string text)
+    {
+        var dst = new List<string>();
+        bool skipTesseract = false;
+        foreach (string line in ResultCheck.NormalizeText(text).Split('\n'))
+        {
+            if (line.StartsWith("tessdataSet=", StringComparison.Ordinal)
+                || line == "TESSERACT_UNAVAILABLE")
+                continue;
+
+            if (IsTesseractDumpLine(line))
+                skipTesseract = true;
+
+            if (skipTesseract)
+            {
+                if (IsSharedDumpResume(line))
+                    skipTesseract = false;
+                else
+                    continue;
+            }
+
+            dst.Add(line);
+        }
+
+        return string.Join("\n", dst);
+    }
+
+    static bool IsTesseractDumpLine(string line) =>
+        line.StartsWith("togetherCharCount=", StringComparison.Ordinal)
+        || line.StartsWith("pageOcrCharCount=", StringComparison.Ordinal)
+        || line.StartsWith("ocrPdfPageCount=", StringComparison.Ordinal)
+        || line.StartsWith("=== GetTextPageOcr", StringComparison.Ordinal)
+        || line.StartsWith("=== PdfOCR2Bytes", StringComparison.Ordinal);
+
+    static bool IsSharedDumpResume(string line) =>
+        line.StartsWith("ocrLanguage=", StringComparison.Ordinal)
+        || line.StartsWith("pseudoOcr ", StringComparison.Ordinal)
+        || line.StartsWith("adaptorCharCount=", StringComparison.Ordinal)
+        || line.StartsWith("=== ocrFunction", StringComparison.Ordinal)
+        || line.StartsWith("multiCharCount=", StringComparison.Ordinal)
+        || line.StartsWith("=== multilingual", StringComparison.Ordinal);
+
+    static void CheckHybridTogether(ResultCheck check, string hybridPath, string togetherPath)
+    {
+        if (!File.Exists(togetherPath))
+            return;
+
+        string together = File.ReadAllText(togetherPath);
+        if (ExampleArgs.UpdateExpected)
+        {
+            check.Text(together, "ocr-hybrid-together.txt");
+            return;
+        }
+
+        using var doc = Document.Open(hybridPath);
+        using Page page = doc[0];
+        string native = ResultCheck.NormalizeText(page.GetText() ?? "").TrimEnd('\n');
+        together = ResultCheck.NormalizeText(together);
+        check.Equal(
+            together.StartsWith(native, StringComparison.Ordinal),
+            true,
+            "ocr-hybrid-together.txt starts with native GetText");
+        check.Equal(
+            together.Length > native.Length,
+            true,
+            "ocr-hybrid-together.txt includes slip OCR");
     }
 
     // doc-start:ProbeEngines
